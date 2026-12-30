@@ -3,319 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f0e7">
-  <title>The Reading Room — Classic Literature</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f0e7;
-      --ink: #292a23;
-      --muted: #777569;
-      --green: #36483d;
-      --gold: #b3874e;
-      --line: #ded7ca;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .topbar {
-      width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      animation: fade-down 700ms ease both;
-    }
-
-    .brand {
-      color: var(--green);
-      font-size: 19px;
-      font-weight: bold;
-      letter-spacing: .04em;
-    }
-
-    .brand span { color: var(--gold); }
-
-    nav { display: flex; gap: 30px; }
-
-    nav a {
-      color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      transition: color 180ms ease;
-    }
-
-    nav a:hover, nav a:focus-visible { color: var(--gold); }
-
-    .hero {
-      width: min(1120px, calc(100% - 48px));
-      min-height: 555px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 64px;
-      padding: 72px 0 84px;
-    }
-
-    .hero-copy { animation: fade-up 850ms 100ms ease both; }
-
-    .eyebrow {
-      color: var(--gold);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 620px;
-      margin: 21px 0;
-      font-size: clamp(48px, 7vw, 82px);
-      font-weight: normal;
-      letter-spacing: -.055em;
-      line-height: .98;
-    }
-
-    h1 em { color: var(--green); }
-
-    .intro {
-      max-width: 455px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 21px;
-      padding: 15px 22px;
-      background: var(--green);
-      color: #fffdf8;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      transition: background 180ms ease, transform 180ms ease;
-    }
-
-    .button:hover, .button:focus-visible {
-      background: #4a6052;
-      transform: translateY(-2px);
-    }
-
-    .book-art {
-      position: relative;
-      width: min(100%, 350px);
-      aspect-ratio: .77;
-      justify-self: center;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(ellipse at 50% 45%, rgba(196, 159, 102, .3), transparent 58%),
-        #e9e1d3;
-      animation: appear 1s 200ms ease both;
-    }
-
-    .book {
-      position: relative;
-      width: 57%;
-      height: 72%;
-      padding: 36px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid rgba(255,255,255,.25);
-      background: linear-gradient(105deg, #26382f 0%, #354a3c 72%, #26382f 100%);
-      box-shadow: 14px 20px 30px rgba(48, 41, 30, .25), inset 5px 0 7px rgba(0,0,0,.15);
-      color: #e9d8b8;
-      text-align: center;
-      transform: perspective(700px) rotateY(-9deg);
-      transition: transform 450ms ease;
-    }
-
-    .book-art:hover .book { transform: perspective(700px) rotateY(-2deg) translateY(-5px); }
-
-    .book::before {
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(233, 216, 184, .38);
-      content: "";
-      pointer-events: none;
-    }
-
-    .book-mark { font-size: 25px; }
-    .book-title { font-size: clamp(20px, 3vw, 29px); line-height: 1.1; }
-    .book-author {
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .featured {
-      padding: 74px 24px 84px;
-      background: #ebe5d9;
-    }
-
-    .section-inner { width: min(1120px, 100%); margin: 0 auto; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    h2 { margin: 10px 0 0; font-size: 36px; font-weight: normal; }
-
-    .section-note { color: var(--muted); font-size: 14px; }
-
-    .book-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid #d5cdbf;
-    }
-
-    .book-card {
-      padding: 27px 24px 25px 0;
-      border-bottom: 1px solid #d5cdbf;
-      transition: transform 220ms ease;
-    }
-
-    .book-card:not(:first-child) { padding-left: 24px; border-left: 1px solid #d5cdbf; }
-    .book-card:hover { transform: translateY(-4px); }
-    .book-card .number { color: var(--gold); font-size: 13px; }
-    .book-card h3 { margin: 15px 0 6px; font-size: 23px; font-weight: normal; }
-    .book-card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    footer {
-      padding: 26px 24px;
-      color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-align: center;
-    }
-
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fade-down {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(12px) scale(.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (max-width: 700px) {
-      .topbar { width: calc(100% - 36px); min-height: 70px; }
-      nav { gap: 15px; }
-      nav a { font-size: 10px; }
-      .hero {
-        width: calc(100% - 40px);
-        grid-template-columns: 1fr;
-        gap: 42px;
-        padding: 68px 0;
-      }
-      .book-art { width: min(78%, 290px); }
-      .section-heading { align-items: start; flex-direction: column; }
-      .book-list { grid-template-columns: 1fr; }
-      .book-card, .book-card:not(:first-child) {
-        padding: 22px 0;
-        border-left: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <meta name="description" content="Atelier Sol is a small ceramics studio making everyday bowls, cups, and vases by hand.">
+  <title>Atelier Sol — Ceramics Studio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="The Reading Room home">THE <span>READING</span> ROOM</a>
-    <nav aria-label="Main navigation">
-      <a href="#collection">Collection</a>
-      <a href="#about">About</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="#top">Atelier <span>Sol</span></a>
+      <nav aria-label="Page">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="about">
-      <div class="hero-copy">
-        <p class="eyebrow">A little time, a lasting story</p>
-        <h1>Come away<br>with a <em>classic.</em></h1>
-        <p class="intro">Step into the pages that have stayed with us. Discover timeless stories, unforgettable characters, and the quiet joy of reading.</p>
-        <a class="button" href="#collection">Explore the collection&nbsp; →</a>
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">Handmade in small batches</p>
+        <h1>Clay, fire, and <em>everyday</em> objects.</h1>
+        <p class="lede">Atelier Sol makes bowls, cups, and vases meant to be used. Each piece is thrown on the wheel, glazed by hand, and fired in a small studio kiln.</p>
+        <div class="actions">
+          <a class="button" href="#work">See the work</a>
+          <a class="button ghost" href="#visit">Plan a visit</a>
+        </div>
       </div>
-      <div class="book-art" role="img" aria-label="An illustrated green classic book">
-        <div class="book">
-          <span class="book-mark" aria-hidden="true">✦</span>
-          <span class="book-title">The<br>Secret<br>Garden</span>
-          <span class="book-author">Frances Hodgson Burnett</span>
+      <div class="stage" role="img" aria-label="A clay vessel on a studio shelf">
+        <div class="vessel"></div>
+      </div>
+    </section>
+
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>On the shelf now</h2>
+          <p>Three forms we return to, finished in glazes mixed in the studio.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="swatch one"></div>
+            <span>01 — Table</span>
+            <h3>Morning bowl</h3>
+            <p>A wide cereal bowl in warm clay, with a soft satin glaze that catches the light.</p>
+          </article>
+          <article class="card">
+            <div class="swatch two"></div>
+            <span>02 — Pour</span>
+            <h3>Forest cup</h3>
+            <p>A sturdy cup in deep green, sized for coffee and comfortable in the hand.</p>
+          </article>
+          <article class="card">
+            <div class="swatch three"></div>
+            <span>03 — Hold</span>
+            <h3>Speckled vase</h3>
+            <p>A short vase in sand-colored clay, flecked and left slightly uneven on purpose.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="featured" id="collection">
-      <div class="section-inner">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">The well-loved shelf</p>
-            <h2>Stories to return to</h2>
-          </div>
-          <p class="section-note">A few treasures for your next quiet afternoon.</p>
+    <section class="process" id="process">
+      <div class="wrap steps">
+        <div>
+          <p class="eyebrow">How a piece is made</p>
+          <h2>From a lump of clay to the table.</h2>
         </div>
-        <div class="book-list">
-          <article class="book-card">
-            <span class="number">01 / THE GARDEN</span>
-            <h3>The Secret Garden</h3>
-            <p>Frances Hodgson Burnett · 1911</p>
-          </article>
-          <article class="book-card">
-            <span class="number">02 / THE JOURNEY</span>
-            <h3>Little Women</h3>
-            <p>Louisa May Alcott · 1868</p>
-          </article>
-          <article class="book-card">
-            <span class="number">03 / THE ADVENTURE</span>
-            <h3>Treasure Island</h3>
-            <p>Robert Louis Stevenson · 1883</p>
-          </article>
+        <ol>
+          <li>
+            <div>
+              <strong>Throw</strong>
+              <p>The form is shaped on the wheel, then trimmed once the clay firms up.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Glaze</strong>
+              <p>After the first firing, each piece is dipped or brushed with studio glaze.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Fire</strong>
+              <p>A final kiln firing sets the color. No two pieces come out quite the same.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="eyebrow">The studio</p>
+          <h2>Come by while the kiln is cooling.</h2>
+          <p>14 Harbor Lane, ground floor. Finished work is on the front table. If the door is open, you are welcome to look around.</p>
+        </div>
+        <div class="hours">
+          <div><span>Thursday</span><span>12–6</span></div>
+          <div><span>Friday</span><span>12–6</span></div>
+          <div><span>Saturday</span><span>10–4</span></div>
+          <div><span>Sunday</span><span>Closed</span></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>MADE FOR SLOW MORNINGS & GOOD BOOKS</footer>
+  <footer class="site-footer">
+    <div class="wrap">Atelier Sol · Clay studio · Open Thursday to Saturday</div>
+  </footer>
 </body>
 </html>
